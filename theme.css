@@ -562,6 +562,12 @@ body.pb .hero.has-photo.hero-portraits {
     url("assets/portrait-2.jpg") center 30% / cover no-repeat;
 }
 
+body.pb .hero.has-photo.hero-photobooth {
+  background:
+    linear-gradient(180deg, rgba(11, 14, 18, 0.5), var(--pb-bg) 98%),
+    url("assets/photobooth-2.jpg") center 45% / cover no-repeat;
+}
+
 body.pb .hero.has-photo .pb-blob {
   opacity: 0.35;
   mix-blend-mode: screen;
