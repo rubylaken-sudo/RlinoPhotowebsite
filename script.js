@@ -69,7 +69,9 @@ function initBookingForm(form) {
     phone: (v) => v.trim().length >= 7 || "Please enter a valid phone number.",
     "session-type": (v) => v !== "" || "Please choose a session type.",
     "session-date": (v) => v !== "" || "Please choose a preferred date.",
-    "session-time": (v) => v !== "" || "Please choose a preferred time.",
+    "session-time": (v) =>
+      (/^([01]\d|2[0-3]):[0-5]\d$/.test(v) && v >= "08:00" && v <= "20:00") ||
+      "Please choose a starting time between 08:00 and 20:00.",
   };
 
   form.querySelectorAll("input, select, textarea").forEach((field) => {
