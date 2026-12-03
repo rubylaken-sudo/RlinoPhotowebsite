@@ -70,8 +70,8 @@ function initBookingForm(form) {
     "session-type": (v) => v !== "" || "Please choose a session type.",
     "session-date": (v) => v !== "" || "Please choose a preferred date.",
     "session-time": (v) =>
-      (/^([01]\d|2[0-3]):[0-5]\d$/.test(v) && v >= "08:00" && v <= "20:00") ||
-      "Please choose a starting time between 08:00 and 20:00.",
+      (/^([01]\d|2[0-3]):[0-5]\d$/.test(v) && v >= "08:00" && v <= "23:00") ||
+      "Please choose a starting time between 08:00 and 23:00.",
   };
 
   form.querySelectorAll("input, select, textarea").forEach((field) => {
