@@ -719,3 +719,48 @@ body.pb .dropdown a:hover {
     display: none;
   }
 }
+
+/* Cleaner links */
+body.pb a {
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+body.pb .nav-links > li > a,
+body.pb .nav-links .dropdown a {
+  text-decoration: none;
+}
+
+body.pb .nav-links > li > a {
+  background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
+  transition: background-size 0.25s ease, color 0.2s ease;
+  padding-bottom: 4px;
+}
+
+body.pb .nav-links > li > a:hover,
+body.pb .nav-links > li > a:focus-visible {
+  background-size: 100% 1px;
+}
+
+body.pb .site-footer a {
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
+  transition: background-size 0.25s ease, opacity 0.2s ease;
+  padding-bottom: 2px;
+}
+
+body.pb .site-footer a:hover,
+body.pb .site-footer a:focus-visible {
+  background-size: 100% 1px;
+}
+
+body.pb .site-footer .social-links a {
+  background: none;
+  padding-bottom: 0;
+}
+
+body.pb a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
