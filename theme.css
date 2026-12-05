@@ -785,3 +785,8 @@ body.pb a:focus-visible {
 .xmas-banner:hover .xmas-banner-cta { text-decoration: underline; }
 .xmas-banner-cta { font-weight: 700; white-space: nowrap; }
 .xmas-banner-star { color: #96653a; }
+
+@media (max-width: 560px) {
+  .xmas-banner { font-size: 0.82rem; padding: 8px 12px; gap: 2px 10px; }
+  .xmas-banner-star { display: none; }
+}
