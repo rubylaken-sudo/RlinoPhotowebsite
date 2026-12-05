@@ -100,5 +100,5 @@ above).
   itself on 21 December 2026.
 - To mark a time block as taken, add it to the `TAKEN` list at the top of
   `christmas.js`, e.g. `"2026-12-12": ["10:00", "10:30"]`, and push.
-- To remove the campaign afterwards: delete the three `christmas.*` files and
+- To remove the campaign afterwards: delete the three `christmas.*` files, the `xmas-nav` menu item on every page and
   the `xmas-banner` block in `index.html`.
