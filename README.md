@@ -101,4 +101,5 @@ above).
 - Only weekends are bookable (`OPEN_WEEKDAYS` in `christmas.js`), plus 21 and 22 December from 10:00 to 14:00 (`EXTRA_DAYS`).
 - To mark a time block as taken, add it to the `TAKEN` list at the top of
   `christmas.js`, e.g. `"2026-12-12": ["10:00", "10:30"]`, and push.
+- To mark a whole day as fully booked, add it to `FULL_DAYS` in `christmas.js`.
 - To remove the campaign afterwards: delete the three `christmas.*` files, the `xmas-nav` menu item and `xmas-banner` on every page.

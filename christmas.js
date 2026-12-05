@@ -10,6 +10,8 @@
   var TAKEN = {
     "2026-12-19": ["11:00"]
   };
+  // Fully booked days (every time block is taken). Format: "YYYY-MM-DD"
+  var FULL_DAYS = ["2026-12-12"];
   // Only these weekdays are bookable (0 = Sunday ... 6 = Saturday): weekends only
   var OPEN_WEEKDAYS = [0, 6];
   // Extra weekdays with their own opening hours (day of December: [startHour, endHour])
@@ -57,6 +59,7 @@
 
   function slotState(d, startMin) {
     var key = iso(d), t = hm(startMin);
+    if (FULL_DAYS.indexOf(key) !== -1) return "taken";
     if (TAKEN[key] && TAKEN[key].indexOf(t) !== -1) return "taken";
     var start = new Date(YEAR, MONTH - 1, d, Math.floor(startMin / 60), startMin % 60, 0);
     if (start <= now) return "past";
@@ -82,7 +85,7 @@
       b.setAttribute("aria-checked", "false");
       b.dataset.day = d;
       b.disabled = !free;
-      b.innerHTML = '<span class="wd">' + WEEKDAYS[dt.getDay()] + '</span><span class="dn">' + d + '</span><span class="mn">Dec</span>';
+      b.innerHTML = '<span class="wd">' + WEEKDAYS[dt.getDay()] + '</span><span class="dn">' + d + '</span><span class="mn">' + (FULL_DAYS.indexOf(iso(d)) !== -1 ? "Full" : "Dec") + '</span>';
       b.addEventListener("click", function () { selectDay(parseInt(this.dataset.day, 10)); });
       daysEl.appendChild(b);
     }
