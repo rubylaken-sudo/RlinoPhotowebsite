@@ -91,3 +91,14 @@ above).
   actual calendar availability, since there's no calendar connected yet. The
   form is a *booking request*, and you confirm availability by replying to
   the email.
+
+## Christmas mini shoot page (temporary)
+
+- `christmas.html` / `christmas.css` / `christmas.js` — booking page for the
+  Christmas mini shoot (1–20 December 2026, 30-minute blocks between 10:00 and
+  17:00, €150). The home page has a small banner linking to it; the banner hides
+  itself on 21 December 2026.
+- To mark a time block as taken, add it to the `TAKEN` list at the top of
+  `christmas.js`, e.g. `"2026-12-12": ["10:00", "10:30"]`, and push.
+- To remove the campaign afterwards: delete the three `christmas.*` files and
+  the `xmas-banner` block in `index.html`.

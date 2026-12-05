@@ -41,6 +41,18 @@
   </div>
 </header>
 
+<a href="christmas" class="xmas-banner" id="xmas-banner">
+  <span class="xmas-banner-star" aria-hidden="true">&#10022;</span>
+  <span><strong>Christmas Mini Shoot</strong> &middot; &euro;150 &middot; 1&ndash;20 Dec &middot; only 10 spots</span>
+  <span class="xmas-banner-cta">Book your spot &rarr;</span>
+</a>
+<script>
+  (function () {
+    var b = document.getElementById("xmas-banner");
+    if (b && new Date() >= new Date(2026, 11, 21)) b.hidden = true;
+  })();
+</script>
+
 <section class="hero has-photo">
   <span class="pb-blob b1" aria-hidden="true"></span>
   <span class="pb-blob b2" aria-hidden="true"></span>

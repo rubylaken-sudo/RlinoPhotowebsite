@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Christmas Mini Shoot — Rlino Photo</title>
+<meta name="description" content="Christmas Mini Shoot Specials at Studio Schiedam, 1–20 December 2026. 30-minute session, 5 edited pictures, only €150. Choose your day and time and book your spot." />
+<link rel="icon" href="assets/favicon.ico" sizes="any" />
+<link rel="icon" href="assets/favicon.png" type="image/png" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="theme.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" />
+<link rel="stylesheet" href="christmas.css" />
+</head>
+<body class="pb xmas">
+
+<div class="pb-progress" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="container">
+    <a href="./" class="logo"><img src="assets/logo-black.png" alt="Rlino Photo" /></a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="./">Home</a></li>
+        <li class="has-dropdown">
+          <button type="button" class="dropdown-toggle" aria-expanded="false" aria-haspopup="true">Services <span aria-hidden="true">&#9662;</span></button>
+          <ul class="dropdown">
+            <li><a href="portraits">Portraits</a></li>
+            <li><a href="weddings">Weddings</a></li>
+            <li><a href="events">Events</a></li>
+            <li><a href="product-brand">Product &amp; Brand</a></li>
+            <li><a href="photobooth">Photobooth</a></li>
+          </ul>
+        </li>
+        <li><a href="./#gallery">Gallery</a></li>
+        <li><a href="./#booking">Book a Session</a></li>
+        <li><a href="./#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+  </div>
+</header>
+
+<section class="hero xmas-hero">
+  <span class="xmas-lights" aria-hidden="true"></span>
+  <div class="container">
+    <span class="eyebrow">Limited time · Studio Schiedam</span>
+    <h1><span class="xmas-title-1">Christmas</span><span class="xmas-title-2">Mini Shoot</span><span class="xmas-script">Specials</span></h1>
+    <p class="xmas-dates">1 – 20 December 2026</p>
+    <div class="pb-hero-actions">
+      <a href="#book" class="btn btn-primary">Book your spot</a>
+      <a href="#details" class="btn pb-btn-ghost">What's included</a>
+    </div>
+  </div>
+</section>
+
+<section id="details">
+  <div class="container">
+    <div class="xmas-arch reveal">
+      <p class="xmas-arch-dates">1 – 20 December 2026</p>
+      <p class="xmas-only">Only</p>
+      <p class="xmas-price">&euro;150</p>
+      <ul class="xmas-list">
+        <li><span aria-hidden="true">&#9201;</span> 30-minute session</li>
+        <li><span aria-hidden="true">&#128444;</span> 5 edited pictures</li>
+        <li><span aria-hidden="true">&#128666;</span> Pictures delivered in 24–48 hrs</li>
+        <li><span aria-hidden="true">&#128205;</span> Location: Studio Schiedam</li>
+        <li><span aria-hidden="true">&#127912;</span> Theme: white / brown</li>
+      </ul>
+      <p class="xmas-spots">&#10022; Only 10 spots available &#10022;</p>
+    </div>
+  </div>
+</section>
+
+<section id="book">
+  <div class="container xmas-book">
+    <div class="section-heading reveal">
+      <span class="eyebrow">Book your spot</span>
+      <h2>Pick your day and time</h2>
+      <p>Sessions take 30 minutes and run between 10:00 and 17:00. Choose a day, then a time block.</p>
+    </div>
+
+    <div id="xmas-closed" class="xmas-closed" hidden>The Christmas mini shoot season has ended. Thank you! Planning something else? <a href="./#booking">Send a booking request</a>.</div>
+
+    <form id="xmas-form" class="xmas-form" action="https://formsubmit.co/ajax/rlinophoto@gmail.com" method="POST" novalidate>
+      <input type="hidden" name="_subject" value="New Christmas mini shoot booking — Rlino Photo" />
+      <input type="hidden" name="_captcha" value="false" />
+      <input type="hidden" name="_template" value="table" />
+      <input type="text" name="_honey" class="honeypot" tabindex="-1" autocomplete="off" />
+      <input type="hidden" name="Package" value="Christmas Mini Shoot — €150" />
+      <input type="hidden" name="Date" id="xmas-date-input" />
+      <input type="hidden" name="Time" id="xmas-time-input" />
+
+      <fieldset class="xmas-step">
+        <legend><span class="xmas-num">1</span> Choose a day</legend>
+        <div id="xmas-days" class="xmas-days" role="radiogroup" aria-label="Day"></div>
+        <span class="xmas-err" data-for="date">Please choose a day.</span>
+      </fieldset>
+
+      <fieldset class="xmas-step">
+        <legend><span class="xmas-num">2</span> Choose a time block</legend>
+        <p id="xmas-times-hint" class="xmas-hint">Pick a day first to see the available times.</p>
+        <div id="xmas-times" class="xmas-times" role="radiogroup" aria-label="Time"></div>
+        <span class="xmas-err" data-for="time">Please choose a time block.</span>
+      </fieldset>
+
+      <fieldset class="xmas-step">
+        <legend><span class="xmas-num">3</span> Your details</legend>
+        <div class="form-row">
+          <div class="field">
+            <label for="x-name">Full Name</label>
+            <input type="text" id="x-name" name="Name" required />
+            <span class="field-error">Please enter your full name.</span>
+          </div>
+          <div class="field">
+            <label for="x-email">Email</label>
+            <input type="email" id="x-email" name="Email" required />
+            <span class="field-error">Please enter a valid email address.</span>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="x-phone">Phone</label>
+            <input type="tel" id="x-phone" name="Phone" required />
+            <span class="field-error">Please enter a valid phone number.</span>
+          </div>
+          <div class="field">
+            <label for="x-people">Number of people</label>
+            <input type="number" id="x-people" name="People" min="1" max="10" value="1" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="x-message">Anything I should know? (optional)</label>
+          <textarea id="x-message" name="Message" placeholder="Children, pets, outfit ideas..."></textarea>
+        </div>
+      </fieldset>
+
+      <div class="field" data-field="recaptcha">
+        <div class="g-recaptcha" data-sitekey="6Le8zXotAAAAAJ4GMDx2VczdTMz6WtMB9xp1pEdB"></div>
+        <span class="xmas-err" data-for="captcha">Please check the box to verify you're not a robot.</span>
+      </div>
+
+      <p id="xmas-summary" class="xmas-summary" aria-live="polite">Nothing selected yet.</p>
+      <button type="submit" class="btn btn-primary" id="xmas-submit">Request my spot</button>
+      <div id="xmas-status" class="form-status" role="status" aria-live="polite"></div>
+      <p class="xmas-fine">Your spot is confirmed by email within 1–2 business days. Payment details follow in the confirmation.</p>
+    </form>
+  </div>
+</section>
+
+<footer class="site-footer" id="contact">
+  <div class="container">
+    <img src="assets/logo-black.png" alt="Rlino Photo" class="footer-logo" />
+    <p>Rlino Photo &middot; <a href="mailto:rlinophoto@gmail.com">rlinophoto@gmail.com</a></p>
+    <p><a href="terms">Terms and Conditions</a></p>
+    <p>&copy; <span id="year"></span> Rlino Photo. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+<script src="script.js"></script>
+<script src="theme.js"></script>
+<script src="christmas.js"></script>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>

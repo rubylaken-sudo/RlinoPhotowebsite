@@ -764,3 +764,24 @@ body.pb a:focus-visible {
   outline-offset: 3px;
   border-radius: 4px;
 }
+
+/* Christmas banner (temporary, home page) */
+.xmas-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 14px;
+  padding: 10px 16px;
+  text-align: center;
+  font-size: 0.92rem;
+  color: #2b2018 !important;
+  background: linear-gradient(90deg, #f0cfa8, #d9a97a, #f0cfa8);
+  text-decoration: none !important;
+  position: relative;
+  z-index: 40;
+}
+.xmas-banner[hidden] { display: none; }
+.xmas-banner:hover .xmas-banner-cta { text-decoration: underline; }
+.xmas-banner-cta { font-weight: 700; white-space: nowrap; }
+.xmas-banner-star { color: #96653a; }
