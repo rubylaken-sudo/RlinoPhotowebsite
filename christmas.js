@@ -8,8 +8,10 @@
 
   // Mark time blocks as taken (they show as unavailable). Format: "YYYY-MM-DD": ["10:00", "10:30"]
   var TAKEN = {
-    // "2026-12-12": ["10:00", "10:30"],
+    "2026-12-19": ["11:00"]
   };
+  // Only these weekdays are bookable (0 = Sunday ... 6 = Saturday): weekends only
+  var OPEN_WEEKDAYS = [0, 6];
   // -----------------------------------------------------------------------
 
   var form = document.getElementById("xmas-form");
@@ -47,6 +49,7 @@
   var selectedDay = null, selectedTime = null;
 
   function slotState(d, startMin) {
+    if (OPEN_WEEKDAYS.indexOf(dayDate(d).getDay()) === -1) return "closed";
     var key = iso(d), t = hm(startMin);
     if (TAKEN[key] && TAKEN[key].indexOf(t) !== -1) return "taken";
     var start = new Date(YEAR, MONTH - 1, d, Math.floor(startMin / 60), startMin % 60, 0);
