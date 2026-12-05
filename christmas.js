@@ -8,7 +8,9 @@
 
   // Mark time blocks as taken (they show as unavailable). Format: "YYYY-MM-DD": ["10:00", "10:30"]
   var TAKEN = {
-    "2026-12-19": ["11:00"]
+    "2026-12-13": ["16:30"],
+    "2026-12-19": ["11:00"],
+    "2026-12-20": ["15:00"]
   };
   // Fully booked days (every time block is taken). Format: "YYYY-MM-DD"
   var FULL_DAYS = ["2026-12-12"];
