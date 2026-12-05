@@ -2,7 +2,7 @@
 (function () {
   // ---- Settings ---------------------------------------------------------
   var YEAR = 2026, MONTH = 12;            // December 2026
-  var FIRST_DAY = 1, LAST_DAY = 20;       // 1 – 20 December
+  var FIRST_DAY = 1, LAST_DAY = 22;       // 1 – 22 December
   var START_HOUR = 10, END_HOUR = 17;     // 10:00 – 17:00
   var SLOT_MINUTES = 30;                  // length of one time block
 
@@ -12,6 +12,8 @@
   };
   // Only these weekdays are bookable (0 = Sunday ... 6 = Saturday): weekends only
   var OPEN_WEEKDAYS = [0, 6];
+  // Extra weekdays with their own opening hours (day of December: [startHour, endHour])
+  var EXTRA_DAYS = { 21: [10, 14], 22: [10, 14] };
   // -----------------------------------------------------------------------
 
   var form = document.getElementById("xmas-form");
@@ -40,16 +42,20 @@
   function endOfDay(d) { return new Date(YEAR, MONTH - 1, d, END_HOUR, 0, 0); }
 
   var now = new Date();
-  var slots = [];
-  for (var m = START_HOUR * 60; m + SLOT_MINUTES <= END_HOUR * 60; m += SLOT_MINUTES) {
-    slots.push(m);
+  function slotsFor(d) {
+    var from, to;
+    if (EXTRA_DAYS[d]) { from = EXTRA_DAYS[d][0]; to = EXTRA_DAYS[d][1]; }
+    else if (OPEN_WEEKDAYS.indexOf(dayDate(d).getDay()) !== -1) { from = START_HOUR; to = END_HOUR; }
+    else return [];
+    var out = [];
+    for (var m = from * 60; m + SLOT_MINUTES <= to * 60; m += SLOT_MINUTES) out.push(m);
+    return out;
   }
   function hm(min) { return pad(Math.floor(min / 60)) + ":" + pad(min % 60); }
 
   var selectedDay = null, selectedTime = null;
 
   function slotState(d, startMin) {
-    if (OPEN_WEEKDAYS.indexOf(dayDate(d).getDay()) === -1) return "closed";
     var key = iso(d), t = hm(startMin);
     if (TAKEN[key] && TAKEN[key].indexOf(t) !== -1) return "taken";
     var start = new Date(YEAR, MONTH - 1, d, Math.floor(startMin / 60), startMin % 60, 0);
@@ -57,7 +63,8 @@
     return "free";
   }
   function dayFree(d) {
-    for (var i = 0; i < slots.length; i++) if (slotState(d, slots[i]) === "free") return true;
+    var list = slotsFor(d);
+    for (var i = 0; i < list.length; i++) if (slotState(d, list[i]) === "free") return true;
     return false;
   }
 
@@ -89,7 +96,7 @@
     timesEl.innerHTML = "";
     if (selectedDay === null) { hintEl.hidden = false; return; }
     hintEl.hidden = true;
-    slots.forEach(function (s) {
+    slotsFor(selectedDay).forEach(function (s) {
       var state = slotState(selectedDay, s);
       var b = document.createElement("button");
       b.type = "button";

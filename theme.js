@@ -193,9 +193,9 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
-// Hide the temporary Christmas menu item after the campaign (21 Dec 2026)
+// Hide the temporary Christmas menu item after the campaign (23 Dec 2026)
 document.addEventListener("DOMContentLoaded", () => {
-  if (new Date() >= new Date(2026, 11, 21)) {
+  if (new Date() >= new Date(2026, 11, 23)) {
     document.querySelectorAll(".xmas-nav").forEach((el) => (el.hidden = true));
   }
 });
