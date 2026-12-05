@@ -174,3 +174,13 @@ body.xmas .site-footer a { color: var(--xm-gold-1); }
 
 body.xmas .form-status.success { color: #d6f0e0; background: rgba(95, 160, 125, 0.22); border-color: rgba(138, 190, 160, 0.6); }
 body.xmas .form-status.error { color: #ffd2c7; background: rgba(200, 90, 70, 0.2); border-color: rgba(255, 150, 130, 0.5); }
+
+/* Flyer next to the info card */
+.xmas-details-grid { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 460px); gap: 40px; justify-content: center; align-items: center; }
+.xmas-flyer { display: block; border-radius: 18px; overflow: hidden; border: 1px solid var(--pb-line); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); transition: transform 0.25s ease; }
+.xmas-flyer:hover { transform: translateY(-4px) rotate(-0.6deg); }
+.xmas-flyer img { width: 100%; height: auto; display: block; }
+.xmas-details-grid .xmas-arch { margin: 0; width: 100%; }
+@media (max-width: 960px) {
+  .xmas-details-grid { grid-template-columns: minmax(0, 460px); gap: 32px; }
+}
