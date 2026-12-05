@@ -15,7 +15,7 @@
   // Only these weekdays are bookable (0 = Sunday ... 6 = Saturday): weekends only
   var OPEN_WEEKDAYS = [0, 6];
   // Extra weekdays with their own opening hours (day of December: [startHour, endHour])
-  var EXTRA_DAYS = { 21: [10, 14], 22: [10, 14] };
+  var EXTRA_DAYS = { 8: [10, 13], 15: [10, 13], 21: [10, 14], 22: [10, 14] };
   // -----------------------------------------------------------------------
 
   var form = document.getElementById("xmas-form");

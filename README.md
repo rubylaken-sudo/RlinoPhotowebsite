@@ -98,7 +98,7 @@ above).
   Christmas mini shoot (1–22 December 2026, 30-minute blocks between 10:00 and
   17:00, €150). The home page has a small banner linking to it; the banner hides
   itself on 23 December 2026.
-- Only weekends are bookable (`OPEN_WEEKDAYS` in `christmas.js`), plus 21 and 22 December from 10:00 to 14:00 (`EXTRA_DAYS`).
+- Only weekends are bookable (`OPEN_WEEKDAYS` in `christmas.js`), plus 8 and 15 December (10:00–13:00) and 21 and 22 December (10:00–14:00), see `EXTRA_DAYS`.
 - To mark a time block as taken, add it to the `TAKEN` list at the top of
   `christmas.js`, e.g. `"2026-12-12": ["10:00", "10:30"]`, and push.
 - To mark a whole day as fully booked, add it to `FULL_DAYS` in `christmas.js`.
