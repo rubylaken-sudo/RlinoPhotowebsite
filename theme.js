@@ -199,3 +199,36 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll(".xmas-nav, .xmas-banner").forEach((el) => (el.hidden = true));
   }
 });
+
+// Wedding price list: pick a package, send it to the booking form on the home page
+document.addEventListener("DOMContentLoaded", () => {
+  const tiles = document.querySelectorAll(".wd-tile");
+  const cta = document.getElementById("wd-cta");
+  const label = document.getElementById("wd-selected");
+  if (!tiles.length || !cta) return;
+  tiles.forEach((tile) => {
+    tile.addEventListener("click", () => {
+      tiles.forEach((t) => {
+        const on = t === tile;
+        t.classList.toggle("selected", on);
+        t.setAttribute("aria-checked", String(on));
+      });
+      const hours = tile.dataset.hours;
+      const price = Number(tile.dataset.price).toLocaleString("en-US");
+      const text = `Wedding photo reportage, ${hours} hours: \u20ac${price} incl. VAT`;
+      label.textContent = `Your selection: ${text}`;
+      cta.href = `./?package=${encodeURIComponent(text)}&type=Wedding#booking`;
+    });
+  });
+});
+
+// Home page booking form: fill in a package passed from the wedding price list
+document.addEventListener("DOMContentLoaded", () => {
+  const params = new URLSearchParams(location.search);
+  const pkg = params.get("package");
+  const msg = document.getElementById("message");
+  if (!pkg || !msg || !document.getElementById("booking-form")) return;
+  if (!msg.value.includes(pkg)) msg.value = msg.value ? `Package: ${pkg}\n${msg.value}` : `Package: ${pkg}`;
+  const type = document.getElementById("session-type");
+  if (type && params.get("type") === "Wedding") type.value = "Wedding";
+});
